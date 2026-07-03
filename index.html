@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hey ❤️ — Will You Be My Girlfriend?</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Premium meta for sharing -->
+  <meta name="description" content="A cinematic romantic proposal experience — open, share, and celebrate ❤️" />
+</head>
+<body>
+  <!-- ---------------------------------------------------------
+       LOADER (full-screen) - heart beat + loading text
+       --------------------------------------------------------- -->
+  <div id="loader" class="overlay">
+    <div class="loader-center">
+      <div class="beat-heart" aria-hidden="true">
+        <!-- simple heart shape -->
+        <svg viewBox="0 0 32 29.6" class="heart-svg">
+          <path d="M23.6 0c-2.9 0-5.2 1.7-6.6 3.6C15.6 1.7 13.3 0 10.4 0 4.7 0 0 4.7 0 10.4c0 8.3 11.7 15.1 16 19.2 4.3-4.1 16-10.9 16-19.2C32 4.7 27.3 0 21.6 0z"/>
+        </svg>
+      </div>
+      <div class="loader-text">
+        <div class="loading-phrase">Loading magic...</div>
+        <div class="loading-percent" id="loadingPercent">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------------------
+       BACKGROUNDS & CANVASES
+       --------------------------------------------------------- -->
+  <div id="bg-grad" class="bg-layer"></div>
+  <canvas id="canvas-effects" class="bg-canvas"></canvas>
+  <canvas id="canvas-fireworks" class="bg-canvas hidden"></canvas>
+
+  <!-- decorative floating layers -->
+  <div id="floating-hearts" class="floating-layer" aria-hidden="true"></div>
+  <div id="rose-petals" class="floating-layer" aria-hidden="true"></div>
+  <div id="sparkles" class="floating-layer" aria-hidden="true"></div>
+
+  <!-- custom cursor -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-heart">❤</div>
+  </div>
+
+  <!-- ---------------------------------------------------------
+       FIRST PAGE (main proposal)
+       --------------------------------------------------------- -->
+  <main id="page1" class="page active">
+    <div class="card-wrap">
+      <section class="card glass-card" role="dialog" aria-labelledby="heyHeading" aria-describedby="proposalLine">
+        <h1 id="heyHeading" class="cute-hello">Hey <span class="spark">❤️</span></h1>
+        <p class="subheading" id="proposalLine">
+          I have something special to ask...
+        </p>
+
+        <div class="typing-line" id="typingLine"></div>
+
+        <div id="ring-stage" class="ring-stage" aria-hidden="true">
+          <!-- jewelry box + ring built with inline SVG and DOM elements -->
+          <div class="jewelry-box">
+            <div class="lid"></div>
+            <div class="box-base">
+              <div class="ring" id="ring">
+                <!-- simple stylized ring -->
+                <svg viewBox="0 0 200 200" class="ring-svg">
+                  <defs>
+                    <radialGradient id="goldGrad" cx="50%" cy="30%">
+                      <stop offset="0%" stop-color="#fff1d6"/>
+                      <stop offset="45%" stop-color="#f7d7c9"/>
+                      <stop offset="100%" stop-color="#d8a97a"/>
+                    </radialGradient>
+                    <filter id="glow">
+                      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+                      <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <g filter="url(#glow)">
+                    <ellipse class="ring-band" cx="100" cy="120" rx="60" ry="18" fill="url(#goldGrad)"/>
+                    <path class="diamond" d="M100 60 L118 95 L100 130 L82 95 Z" fill="#ffffff" stroke="#f8eef5" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proposal-row">
+          <div class="proposal-text" id="proposalText">
+            <h2 class="big-ask">Will You Be My Girlfriend? <span class="emoji">🥹❤️</span></h2>
+            <div class="glowing-heart" id="mainHeart" aria-hidden="true">❤</div>
+          </div>
+
+          <div class="btns">
+            <button id="yesBtn" class="btn btn-yes" aria-label="Yes, I will">YES 💖</button>
+            <button id="noBtn" class="btn btn-no" aria-label="No, I won't">NO 🙈</button>
+          </div>
+        </div>
+
+        <div class="extra-controls">
+          <button id="musicToggle" class="music-btn" aria-pressed="false" title="Play / Pause music">♪</button>
+          <div class="love-counter" id="loveCounter">0</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ---------------------------------------------------------
+       PAGE TWO (after yes)
+       --------------------------------------------------------- -->
+  <main id="page2" class="page hidden">
+    <div class="card-wrap">
+      <section class="card glass-card celebration" role="region" aria-live="polite">
+        <div class="celebrate-top">
+          <div class="teddy" aria-hidden="true">
+            <!-- simple CSS teddy built from divs -->
+            <div class="ear ear-left"></div>
+            <div class="ear ear-right"></div>
+            <div class="face">
+              <div class="eye eye-left"></div>
+              <div class="eye eye-right"></div>
+              <div class="nose"></div>
+              <div class="smile"></div>
+            </div>
+            <div class="body"></div>
+          </div>
+
+          <h2 class="yay"> Yay! I knew you'd say YES!🫠❤️</h2>
+        </div>
+
+        <div class="message">
+          
+        <p>Thank you for accepting me.</p>
+        <p>love you❤️🌸</p>
+        <p> <Br>-Daksh</Br> </p>
+        </div>
+
+        <div class="celebrate-effects">
+          <div class="big-heart">❤</div>
+          <div class="floating-emojis" id="floatingEmojis"></div>
+        </div>
+
+        <div class="final-cta">
+          <button id="shareBtn" class="btn btn-rose">Share the Love ✨</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ---------------------------------------------------------
+       SCRIPTS
+       --------------------------------------------------------- -->
+  <script src="script.js" defer></script>
+</body>
+</html>
